@@ -1,0 +1,54 @@
+# makefile.am - build configurations
+#
+# This file is a part of Grace.
+# Copyright (C) 2021 Akib Azmain Turja
+#
+# Grace is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# Grace is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+AUTOMAKE_OPTIONS     =      subdir-objects
+
+bin_PROGRAMS         =      grace
+
+grace_SOURCES        =      arch/all/multiboot.s \
+                            arch/i386/start.s \
+                            arch/i386/stop.s \
+                            arch/i386/freeze.s \
+                            arch/all/cpp-entry.s \
+                            arch/i386/stack.sx \
+                            main.cpp \
+                            gdt.cpp \
+                            gdt_ll.sx \
+                            lib/stdlib.cpp \
+                            lib/string.cpp \
+                            lib/grace/vga.cpp \
+                            lib/grace/mboard.cpp
+
+grace_CXXFLAGS       =      -I$(top_srcdir)/src/include/ \
+                            -ffreestanding \
+                            -fno-rtti \
+                            -fno-exceptions \
+                            -Wall \
+                            -Wextra \
+                            -Weffc++ \
+                            -pedantic \
+                            -pedantic-errors \
+                            -Werror \
+                            -Wa,--fatal-warnings \
+                            -ggdb3 \
+                            -DRANDOM_NUMBER=`shuf -n 1 -i 0-4294967295`
+
+grace_LDFLAGS        =      -T $(top_srcdir)/src/linker.ld \
+                            -ffreestanding \
+                            -ggdb3 \
+                            -nostdlib
