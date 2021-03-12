@@ -27,8 +27,6 @@ grace_SOURCES        =      arch/all/multiboot.s \
                             arch/all/cpp-entry.s \
                             arch/i386/stack.sx \
                             main.cpp \
-                            gdt.cpp \
-                            gdt_ll.sx \
                             lib/stdlib.cpp \
                             lib/string.cpp \
                             lib/grace/vga.cpp \
