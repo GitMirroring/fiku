@@ -20,6 +20,7 @@ AUTOMAKE_OPTIONS     =      subdir-objects
 
 bin_PROGRAMS         =      grace
 
+# Add source files
 grace_SOURCES        =      arch/all/multiboot.s \
                             arch/i386/start.s \
                             arch/i386/stop.s \
@@ -31,6 +32,13 @@ grace_SOURCES        =      arch/all/multiboot.s \
                             lib/string.cpp \
                             lib/grace/vga.cpp \
                             lib/grace/mboard.cpp
+
+# Add header files
+grace_SOURCES       +=      include/stdlib.h \
+                            include/string.h \
+                            include/grace/mboard.h \
+                            include/grace/utils.h \
+                            include/grace/vga.h
 
 grace_CXXFLAGS       =      -I$(top_srcdir)/src/include/ \
                             -ffreestanding \
@@ -50,3 +58,6 @@ grace_LDFLAGS        =      -T $(top_srcdir)/src/linker.ld \
                             -ffreestanding \
                             -ggdb3 \
                             -nostdlib
+
+# Make sure that the linker script is distributed
+EXTRA_DIST           =      linker.ld
