@@ -17,7 +17,7 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 AC_PREREQ(2.59)
-AC_INIT(grace, 0.0.1)
+AC_INIT([grace], [0.0.2])
 
 AC_CANONICAL_SYSTEM
 AM_INIT_AUTOMAKE()
