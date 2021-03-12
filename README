@@ -1,4 +1,4 @@
-            Grace
+    Grace
 ================================================================================
 
 Copyright (C)  2021  Akib Azmain Turja.
@@ -9,11 +9,54 @@ with no Invariant Sections, no Front-Cover Texts, and no Back-Cover
 Texts.  You should have received a copy of the license along with this
 program.  If not, see <http://www.gnu.org/licenses/>.
 
-Grace is a microkernel designed for being compatible the GNU Hurd servers and
-other GNU programs.
+Grace is an incomplete microkernel being designed for being compatible with the
+GNU Hurd servers and other GNU programs.
 
 
-            License
+    Compiling
+--------------------------------------------------------------------------------
+
+Compiling GRACE requires a cross-compiler targeting 'ix86-elf' (preferably
+'i686-elf'). See <https://wiki.osdev.org/GCC_Cross-Compiler> for instructions on
+building a cross-compiler.
+
+1. Download a release or get the latest code with:
+
+    git clone git@gitlab.com:grace-kernel/grace.git
+
+2. Unpack the archive (if downloaded from releases).
+
+3. Execute the following: (if cloned the git repository)
+
+    autoreconf --install
+
+4. Create a dedicated directory for building.
+
+5. Configure the build system:
+
+    ../configure \
+        --target=i686-elf \
+        --host=i686-elf \
+        CXXFLAGS="-ffreestanding -fno-rtti -fno-exceptions -nostdlib"
+
+6. Compile with the following command:
+
+    make
+
+
+    Running
+--------------------------------------------------------------------------------
+
+After compiling Grace, the kernel will be located at 'src/grace' at build
+directory. QEMU can run Grace directly with any bootloader:
+
+    qemu-system-i386 -kernel src/build
+
+You can try to boot on a real machine (at your own risk!), but it is very
+unlikely that it will work.
+
+
+    License
 --------------------------------------------------------------------------------
 
 Copyright (C) 2021 Akib Azmain Turja
