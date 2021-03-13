@@ -24,7 +24,7 @@
 start__:
 
     // Enter into the high level C++ code
-    call cpp_entry__
+    jmp cpp_entry__
 
 // Set the size of 'start__' symbol for debugging purposes
 .size start__, . - start__
