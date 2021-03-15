@@ -20,8 +20,17 @@
 #include <grace/vga.h>
 #include <grace/utils.h>
 
+#include <grace/gdt.hpp>
+
 extern "C" void main()
 {
+    grace::gdt::entry gdt[5];
+    gdt[1] = grace::gdt::entry(0, 0xffffffff, true, true, false, 0x0);
+    gdt[2] = grace::gdt::entry(0, 0xffffffff, false, true, false, 0x0);
+    gdt[3] = grace::gdt::entry(0, 0xffffffff, true, true, false, 0x3);
+    gdt[4] = grace::gdt::entry(0, 0xffffffff, false, true, false, 0x3);
+    grace::gdt::flush(gdt, 5, 0x8, 0x10, 0x10, 0x10, 0x10);
+
     vga_init();
     vga_clear();
     vga_write("Hello! Grace is currently a dummy kernel no functionality, please contribute to it.", 83);
