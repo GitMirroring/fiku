@@ -27,6 +27,8 @@ grace_SOURCES        =      arch/all/multiboot.s \
                             arch/i386/freeze.s \
                             arch/all/cpp-entry.s \
                             arch/i386/stack.sx \
+                            arch/i386/gdt.cpp \
+                            arch/i386/gdt_flush.s \
                             main.cpp \
                             lib/stdlib.cpp \
                             lib/string.cpp \
@@ -36,6 +38,7 @@ grace_SOURCES        =      arch/all/multiboot.s \
 # Add header files
 grace_SOURCES       +=      include/stdlib.h \
                             include/string.h \
+                            include/grace/gdt.hpp \
                             include/grace/mboard.h \
                             include/grace/utils.h \
                             include/grace/vga.h
@@ -44,6 +47,7 @@ grace_CXXFLAGS       =      -I$(top_srcdir)/src/include/ \
                             -ffreestanding \
                             -fno-rtti \
                             -fno-exceptions \
+                            -std=c++17 \
                             -Wall \
                             -Wextra \
                             -Weffc++ \
