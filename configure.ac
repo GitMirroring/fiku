@@ -20,6 +20,41 @@ AC_PREREQ(2.59)
 AC_INIT([grace], [0.0.2])
 
 AC_CANONICAL_SYSTEM
+
+# Check the architecture and configure accordingly
+AC_MSG_CHECKING([host architecture])
+arch="$(echo "$host" | sed 's/-/ /' | awk '{print $1}')"
+AC_MSG_RESULT([${arch}])
+
+supported_arches=$(
+cat << "EOF"
+    i386
+    i486
+    i586
+    i686
+EOF
+)
+
+AC_MSG_CHECKING([whether the architecture is supported])
+if ! grep -q "$arch" <<< "${supported_arches}"
+then
+    AC_MSG_RESULT([no])
+    AC_MSG_ERROR([
+
+--------------------------------------------------------------------------------
+Sorry, Grace doesn't support '${arch}' architecture right now.
+
+Currently supported architectures are:
+
+${supported_arches}
+
+Grace is now under heavy development, so many architectures are not supported.
+Support for those architectures may be added in future. You can wait for Grace
+to support your architecture or help to port Grace to your architecture.
+--------------------------------------------------------------------------------])
+fi
+AC_MSG_RESULT([yes])
+
 AM_INIT_AUTOMAKE()
 
 AC_CONFIG_MACRO_DIRS([m4])
