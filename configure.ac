@@ -55,6 +55,9 @@ to support your architecture or help to port Grace to your architecture.
 fi
 AC_MSG_RESULT([yes])
 
+# Make 'arch' variable available to 'make'
+AC_SUBST([arch], [${arch}])
+
 AM_INIT_AUTOMAKE()
 
 AC_CONFIG_MACRO_DIRS([m4])
@@ -69,3 +72,28 @@ AC_CONFIG_FILES(
 )
 
 AC_OUTPUT
+
+echo -n "
+--------------------------------------------------------------------------------
+
+Grace was configured with the following configuration:
+
+    Target architecture: ${arch}
+    Target triplet: ${host}
+
+    CC: ${CC}
+    CXX: ${CXX}
+    CCAS: ${CCAS}
+    CFLAGS: ${CFLAGS}
+    CXXFLAGS: ${CXXFLAGS}
+    CCASFLAGS: ${CCASFLAGS}
+    CPPFLAGS: ${CPPFLAGS}
+
+Now execute 'make' to build Grace. If you have QEMU installed, you can run the
+kernel with:
+
+    qemu-system-i386 -kernel src/grace
+
+If you want to change the configuration, execute '$0' again with
+appropriate arguments.
+"
