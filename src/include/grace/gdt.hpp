@@ -236,7 +236,7 @@ namespace grace
              * This returns the direction of growing (up or down) of the
              * segment. If it returns ``false`` or 0, the segment grows
              * downwards, otherwise the segment grows upwards. See
-             * `https://wiki.osdev.org/Expand_Down#Expand_Down`_ for details.
+             * https://wiki.osdev.org/Expand_Down#Expand_Down for details.
              *
              * @endrst
              *
