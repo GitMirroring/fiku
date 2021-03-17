@@ -1,0 +1,20 @@
+docpkg_name = $(PACKAGE_NAME)-$(PACKAGE_VERSION)-docs
+docpkg = $(docpkg_name).tar.gz
+
+if build_docs
+doc_DATA = $(docpkg)
+endif
+
+$(docpkg): $(docpkg_name)
+	tar -chf - $(docpkg_name) | gzip -9 -c >$@
+
+$(docpkg_name): conf.py doxyfile
+	test -d .doxygen-xml || mkdir .doxygen-xml
+	doxygen doxyfile
+	test -d $(docpkg_name) || mkdir $(docpkg_name)
+	$(SPHINXBUILD) -b html -a -c . -d .doctrees $(top_srcdir)/docs $(docpkg_name) $(SPHINXFLAGS)
+
+CLEANFILES = $(docpkg)
+
+clean-local: conf.py
+	rm -rf .doxygen-xml $(docpkg_name) .doctrees
