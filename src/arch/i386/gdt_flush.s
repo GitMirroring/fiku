@@ -24,11 +24,14 @@ gdt_flush__:
     mov 4(%esp), %eax
     lgdt (%eax)
 
-    jmp load_segments__
+    jmp load_segments
 
-.type load_segments__, @function
-.global load_segments__
-load_segments__:
+.type load_segments_ptr, @object
+.global load_segments_ptr
+load_segments_ptr:
+    .long load_segments
+
+load_segments:
 
     // Dummy segment, replaced with actual the code segment at runtime
     ljmp $0x0, $load_other_segments
