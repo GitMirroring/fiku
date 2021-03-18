@@ -9,8 +9,19 @@ with no Invariant Sections, no Front-Cover Texts, and no Back-Cover
 Texts.  You should have received a copy of the license along with this
 program.  If not, see <http://www.gnu.org/licenses/>.
 
-Grace is an incomplete microkernel being designed for being compatible with the
-GNU Hurd servers and other GNU programs.
+Grace is an incomplete microkernel under development designed for being
+compatible with the GNU Hurd servers and other GNU programs.
+
+
+    Supported architectures
+--------------------------------------------------------------------------------
+
+Currently, only the following architectures are supported:
+
+    i386
+    i486
+    i586
+    i686
 
 
     Compiling
@@ -30,12 +41,12 @@ building a cross-compiler.
 
     autoreconf --install
 
-4. Create a dedicated directory for building.
+4. Create a dedicated directory to the build.
 
-5. Configure the build system:
+5. Configure the build system (CXXFLAGS is required to ensure configure doesn't
+fail) (see configure --help for more information):
 
     ../configure \
-        --target=i686-elf \
         --host=i686-elf \
         CXXFLAGS="-ffreestanding -fno-rtti -fno-exceptions -nostdlib"
 
@@ -47,10 +58,10 @@ building a cross-compiler.
     Running
 --------------------------------------------------------------------------------
 
-After compiling Grace, the kernel will be located at 'src/grace' at build
+After compiling Grace, the kernel will be located in 'src/grace' in the build
 directory. QEMU can run Grace directly with any bootloader:
 
-    qemu-system-i386 -kernel src/build
+    qemu-system-i386 -kernel src/grace
 
 You can try to boot on a real machine (at your own risk!), but it is very
 unlikely that it will work.
@@ -73,3 +84,10 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+Note:
+
+Documentations are licensed under the GNU Free Documentation License (including
+documentation comments inside source files), version 1.3. You should have
+received a copy of the license along with this program. If not, see
+<http://www.gnu.org/licenses/>.
