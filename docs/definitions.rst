@@ -32,7 +32,7 @@ gratis
 hack
     The term "hack" or "hacking" means modifying the behavior or properties of a
     thing (i.e modifying source code of programs for own purposes). This term
-    doesn"t means attempting to access a computer maliciously.
+    doesn't means attempting to access a computer maliciously.
 
 hacking
     See :ref:`hack <definition-hack>`.
