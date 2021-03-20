@@ -19,6 +19,9 @@
 AC_PREREQ(2.59)
 AC_INIT([grace], [0.0.2])
 
+PACKAGE_NAME_PRETTY="Grace"
+AC_SUBST([PACKAGE_NAME_PRETTY], [${PACKAGE_NAME_PRETTY}])
+
 AC_CANONICAL_SYSTEM
 
 # Check the architecture and configure accordingly
