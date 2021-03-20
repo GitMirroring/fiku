@@ -252,7 +252,10 @@ namespace grace
              */
             bool accessed() const;
         }
-        __attribute__((packed));
+        #ifndef DOXYGEN_DOCUMENTATION_BUILD
+        __attribute__((packed))
+        #endif
+        ;
 
         /**
          * @brief Flushes a GDT to CPU

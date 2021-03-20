@@ -18,3 +18,5 @@ CLEANFILES = $(docpkg)
 
 clean-local: conf.py
 	-rm -rf .doxygen-xml $(docpkg_name) .doctrees
+
+.PHONY: $(docpkg_name)

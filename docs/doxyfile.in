@@ -27,4 +27,4 @@ PREDEFINED               =      DOXYGEN_DOCUMENTATION_BUILD
 PREDEFINED              +=      DOXYGEN_SHOULD_SKIP_THIS
 
 INPUT                    =      @top_srcdir@/src/include
-STRIP_FROM_PATH          =      @top_srcdir@
+STRIP_FROM_PATH          =      @top_srcdir@/src/
