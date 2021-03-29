@@ -83,7 +83,9 @@ namespace grace
              *
              * @endrst
              */
-            entry();
+            constexpr entry()
+                : entry(0, 0, 0, 0, 0, 0, 0, 0, 0)
+            {}
 
             /**
              * @brief Constructs a new GDT entry object
@@ -118,7 +120,7 @@ namespace grace
              * @param present whether the segment is present, should be ``true``
              * unless there any specific reason for setting to ``false``
              */
-            entry(
+            constexpr entry(
                 uint32_t base,
                 uint32_t limit,
                 bool executable,
@@ -128,119 +130,220 @@ namespace grace
                 bool size_bit = 1,
                 bool long_mode = 0,
                 bool present = true
-            );
+            )
+                : limit_low__(0),
+                  base_low__(0),
+                  accessed__(0),
+                  rw_bit__(rw_bit),
+                  dc_bit__(dc_bit),
+                  executable__(executable),
+                  descriptor_type__(1),
+                  privilege_level__(privilege_level),
+                  segment_present__(present),
+                  limit_high__(0),
+                  system_use__(0),
+                  long_mode_cs__(long_mode),
+                  size_bit__(size_bit),
+                  granularity__(0),
+                  base_high__(0)
+            {
+                this->base(base);
+                this->limit(limit);
+            }
 
             /**
              * @brief Returns the base of the segment
              *
              * @return the base of the segment
              */
-            uint32_t base() const;
+            constexpr uint32_t base() const
+            {
+
+                // Combine higher 8 and lower 24 bits, and return
+                return base_high__ << 24 | base_low__;
+            }
 
             /**
              * @brief Sets the base of the segment
              *
              */
-            void base(uint32_t value);
+            constexpr void base(uint32_t value)
+            {
+                base_low__ = value & 0xffffff;
+                base_high__ = value >> 24 & 0xff;
+            }
 
             /**
              * @brief Returns the limit of the segment
              *
              * @return the limit of the segment
              */
-            uint32_t limit() const;
+            constexpr uint32_t limit() const
+            {
+
+                // Combine higher 4 and lower 16 bits
+                uint32_t limit = limit_high__ << 16 | limit_low__;
+
+                // Convert limit info bytes if required
+                if (granularity__ == 1)
+                {
+                    limit = limit << 12 | 0xfff;
+                }
+
+                return limit;
+            }
 
             /**
              * @brief Sets the limit of the segment
              *
              */
-            void limit(uint32_t value);
+            constexpr void limit(uint32_t value)
+            {
+
+                // Change granularity if required
+                if (value > 0xfffff)
+                {
+                    granularity__ = 1;
+                    value >>= 12;
+                }
+
+                limit_low__ = value & 0xffff;
+                limit_high__ = value >> 16 & 0xf;
+            }
 
             /**
              * @brief Returns whether the segment is executable
              *
              * @return whether the segment is executable
              */
-            bool executable() const;
+            constexpr bool executable() const
+            {
+                return executable__;
+            }
 
             /**
              * @brief Sets whether the segment is executable
              *
              */
-            void executable(bool value);
+            constexpr void executable(bool value)
+            {
+                executable__ = value;
+            }
 
             /**
              * @brief Returns the privilege level of the segment
              *
              * @return the privilege level of the segment
              */
-            uint8_t privilege_level() const;
+            constexpr uint8_t privilege_level() const
+            {
+                return privilege_level__;
+            }
 
             /**
              * @brief Sets the privilege level of the segment
              *
              */
-            void privilege_level(uint8_t level);
+            constexpr void privilege_level(uint8_t level)
+            {
+                privilege_level__ = level & 0b11;
+            }
 
             /**
              * @brief Returns the RW bit of the segment
              *
              * @return the RW bit of the segment
              */
-            bool rw_bit() const;
+            constexpr bool rw_bit() const
+            {
+                return rw_bit__;
+            }
 
             /**
              * @brief Sets the RW bit of the segment
              *
              */
-            void rw_bit(bool value);
+            constexpr void rw_bit(bool value)
+            {
+                rw_bit__ = value;
+            }
 
             /**
              * @brief Returns the DC bit of the segment
              *
              * @return the DC bit of the segment
              */
-            bool dc_bit() const;
+            constexpr bool dc_bit() const
+            {
+                return dc_bit__;
+            }
 
             /**
              * @brief Sets the DC bit of the segment
              *
              */
-            void dc_bit(bool value);
+            constexpr void dc_bit(bool value)
+            {
+                dc_bit__ = value;
+            }
 
             /**
              * @brief Returns the size bit of the segment
              *
              * @return the size bit of the segment
              */
-            bool size_bit() const;
+            constexpr bool size_bit() const
+            {
+                return size_bit__;
+            }
 
             /**
              * @brief Sets the size bit of the segment
              *
              */
-            void size_bit(bool value);
+            constexpr void size_bit(bool value)
+            {
+                size_bit__ = value;
+            }
 
             /**
              * @brief Returns whether the segment is readable
              *
              * @return whether the segment is readable
              */
-            bool readable() const;
+            constexpr bool readable() const
+            {
+
+                // For a segment to be readable, either it must be a data
+                // segment (i.e not executable) or the RW bit must be set to 1
+                return !executable__ || rw_bit__;
+            }
 
             /**
              * @brief Returns whether the segment is writable
              *
              * @return whether the segment is writable
              */
-            bool writable() const;
+            constexpr bool writable() const
+            {
+
+                // For a segment to be readable, it must be a data segment (i.e
+                // not executable) and the RW bit must be set to 1
+                return !executable__ && rw_bit__;
+            }
 
             /**
              * @brief Returns whether the segment is conforming
              *
              * @return whether the segment is conforming
              */
-            bool conforming() const;
+            constexpr bool conforming() const
+            {
+
+                // A segment is conforming when it is a code segment and it's DC
+                // bit is set to 1
+                return executable__ && dc_bit__;
+            }
 
             /**
              * @brief Returns the direction of growing (up or down) of the segment
@@ -257,14 +360,26 @@ namespace grace
              * @return returns ``false`` or 0 when the segment grows downwards,
              * return ``true`` or 1 when the segment grows upwards
              */
-            bool direction() const;
+            constexpr bool direction() const
+            {
+
+                // The DC bit of an entry holds the direction only when the
+                // segment is a data segment
+                return !executable__ && dc_bit__;
+            }
 
             /**
              * @brief Returns whether the segment is accessed by the CPU
              *
              * @return whether the segment is accessed by the CPU
              */
-            bool accessed() const;
+            inline bool accessed() const
+            {
+
+                // CPU automatically sets this to true when the segment is
+                // accessed
+                return accessed__;
+            }
         }
         #ifndef DOXYGEN_DOCUMENTATION_BUILD
         __attribute__((packed))
