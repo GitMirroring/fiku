@@ -33,7 +33,8 @@ extern "C" void main()
 
     vga_init();
     vga_clear();
-    vga_write("Hello! Grace is currently a dummy kernel no functionality, please contribute to it.", 83);
+    vga_write("Hello! Grace is currently a dummy kernel with no functionality, "
+              "please\ncontribute to it.", 88);
     vga_flush();
 
     grace_freeze_cpu();
