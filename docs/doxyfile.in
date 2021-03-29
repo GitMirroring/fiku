@@ -1,3 +1,6 @@
+INPUT                    =      @top_srcdir@/src/include
+STRIP_FROM_PATH          =      @top_srcdir@/src/
+
 CREATE_SUBDIRS           =      NO
 
 RECURSIVE                =      YES
@@ -15,9 +18,6 @@ XML_PROGRAMLISTING       =      YES
 ALIASES                  =      rst="@verbatim embed:rst:leading-asterisk"
 ALIASES                 +=      endrst="@endverbatim"
 
-ALIASES                 +=      attr="@verbatim attributes:leading-asterisk"
-ALIASES                 +=      endattr="@endverbatim"
-
 ENABLE_PREPROCESSING     =      YES
 MACRO_EXPANSION          =      YES
 EXPAND_ONLY_PREDEF       =      NO
@@ -25,6 +25,3 @@ SKIP_FUNCTION_MACROS     =      NO
 
 PREDEFINED               =      DOXYGEN_DOCUMENTATION_BUILD
 PREDEFINED              +=      DOXYGEN_SHOULD_SKIP_THIS
-
-INPUT                    =      @top_srcdir@/src/include
-STRIP_FROM_PATH          =      @top_srcdir@/src/
