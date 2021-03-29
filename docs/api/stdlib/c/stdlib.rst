@@ -6,7 +6,7 @@
     A copy of the license is included in the section entitled "GNU
     Free Documentation License".
 
-``string.h`` - Standard utility functions
+``stdlib.h`` - Standard utility functions
 =========================================
 
 .. doxygenfile:: include/stdlib.h

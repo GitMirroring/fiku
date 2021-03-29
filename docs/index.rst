@@ -13,6 +13,7 @@ This documentation is for Grace, an incomplete microkernel under development
 designed for being compatible with the GNU Hurd servers and other GNU programs.
 
 Copyright (c)  2021  Akib Azmain Turja.
+
 Permission is granted to copy, distribute and/or modify this document
 under the terms of the GNU Free Documentation License, Version 1.3
 or any later version published by the Free Software Foundation;

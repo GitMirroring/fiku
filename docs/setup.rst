@@ -9,8 +9,8 @@
 Setting Up
 ==========
 
-Grace is intended to be compatible with the GNU tools. So, to build Grace, you'll
-need:
+Grace is intended to be compatible with the GNU tools. So, to build Grace,
+you'll need:
 
 *   A supported machine
 *   A cross-compiler
