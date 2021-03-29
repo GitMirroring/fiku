@@ -16,6 +16,7 @@ appropriate, but doesn't abstract away too much details.
 .. toctree::
     :maxdepth: 1
 
-    mboard
     gdt
+    mboard
     utils
+    vga
