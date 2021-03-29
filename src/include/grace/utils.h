@@ -23,6 +23,10 @@ extern "C"
 {
 #endif
 
+/**
+ * @brief Freezes the CPU
+ *
+ */
 [[noreturn]] void grace_freeze_cpu();
 
 #ifdef __cplusplus
