@@ -17,7 +17,7 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 AC_PREREQ(2.59)
-AC_INIT([grace], [0.0.2])
+AC_INIT([grace], [0.0.3])
 
 PACKAGE_NAME_PRETTY="Grace"
 AC_SUBST([PACKAGE_NAME_PRETTY], [${PACKAGE_NAME_PRETTY}])
