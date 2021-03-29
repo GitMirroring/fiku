@@ -1,3 +1,13 @@
+    v0.0.3
+--------------------------------------------------------------------------------
+
+The third release of Grace, docs and performance improvements.
+
+Changes in this release:
+
+        * Optimized GDT
+        * Added documentation build system
+
     v0.0.2
 --------------------------------------------------------------------------------
 
