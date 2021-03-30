@@ -31,7 +31,7 @@ namespace grace
             bool executable__:1;
 
             // Descriptor type, always 1 or true
-            bool descriptor_type__:1;
+            const bool descriptor_type__:1;
 
             // Privilege level of descriptor
             uint8_t privilege_level__:2;
@@ -47,6 +47,7 @@ namespace grace
 
             // Whether the segment is a long mode (x86_64) code segment
             bool long_mode_cs__:1;
+                // TODO: Use it when x86_64 is supported
 
             // Size bit, false or 0 means 16 bit protected mode, true or 0 means
             // 32 bit protected mode
@@ -233,6 +234,22 @@ namespace grace
             constexpr void privilege_level(uint8_t level)
             {
                 privilege_level__ = level & 0b11;
+            }
+
+            /**
+             * @brief Returns the whether the segment is present
+             */
+            constexpr bool present() const
+            {
+                return segment_present__;
+            }
+
+            /**
+             * @brief Sets the availablity of the segment
+             */
+            constexpr void present(bool value)
+            {
+                segment_present__ = value;
             }
 
             /**
