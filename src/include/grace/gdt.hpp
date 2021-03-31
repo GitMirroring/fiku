@@ -397,26 +397,15 @@ namespace grace
          *
          * @details @rst
          *
-         * This function flushes a GDT to CPU. It takes the value of six
-         * register to set. These are:
+         * This function flushes a GDT to CPU. It takes six
+         * :ref:`segment selectors <definition_segment_selector>` to set the
+         * following registers:
          *
          * *    ``cs``: Code segment
          * *    ``ds``: Data segment
          * *    ``fs``: General purpose segment
          * *    ``gs``: General purpose segment
          * *    ``ss``: Stack segment
-         *
-         * .. note::
-         *
-         *      The parameter used to set the above register must be 16 bit data
-         *      and have the following format: (PL means privilege level)
-         *
-         *      .. code-block:: text
-         *
-         *          15  14  13  12  11  10  9   8   7   6   5   4   3   2   1   0
-         *          +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
-         *          |                       Index of segment in GDT | 0 |    PL |
-         *          +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
          *
          * @endrst
          *
