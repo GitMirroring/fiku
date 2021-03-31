@@ -415,7 +415,7 @@ namespace grace
          * @details @rst
          *
          * This function flushes a GDT to CPU. It takes six
-         * :ref:`segment selectors <definition_segment_selector>` to set the
+         * :ref:`segment selectors <definition-segment_selector>` to set the
          * following registers:
          *
          * *    ``cs``: Code segment
