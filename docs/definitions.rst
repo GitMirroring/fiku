@@ -31,11 +31,29 @@ gratis
 
 hack
     The term "hack" or "hacking" means modifying the behavior or properties of a
-    thing (i.e modifying source code of programs for own purposes). This term
+    thing (i.e modifying source code of programs for own purposes``. This term
     doesn't means attempting to access a computer maliciously.
 
 hacking
     See :ref:`hack <definition-hack>`.
+
+.. _definition-segment_selector:
+
+segment selector
+    The parameter used to set the above register must be 16 bit data
+    and have the following format:
+
+    .. code-block:: text
+
+        15  14  13  12  11  10  9   8   7   6   5   4   3   2   1   0
+        +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+        |                              Index of segment | T |    PL |
+        +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+
+    Here:
+
+    * PL means privilege level
+    * T means entry type, ``0`` for GDT entry, ``1`` for LDT entry.
 
 .. _definition-word:
 
