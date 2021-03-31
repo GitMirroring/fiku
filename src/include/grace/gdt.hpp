@@ -46,7 +46,7 @@ namespace grace
                 bool executable__:1;
 
                 // Descriptor type, always 1 or true
-                const bool descriptor_type__:1;
+                bool descriptor_type__:1;
 
                 // Privilege level of descriptor
                 uint8_t privilege_level__:2;
