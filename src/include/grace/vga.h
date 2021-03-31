@@ -27,12 +27,26 @@ extern "C"
 {
 #endif
 
+/**
+ * @brief Structure for holding the cursor position
+ */
 struct vga_curpos
 {
+
+    /**
+     * @brief The Y coordinate of the cursor
+     */
     uint8_t y;
+
+    /**
+     * @brief The X coordinate of the cursor
+     */
     uint8_t x;
 };
 
+/**
+ * @brief Enum holding all possible colors in VGA
+ */
 enum vga_color
 {
     vga_color_black           = 0x0,
@@ -53,28 +67,93 @@ enum vga_color
     vga_color_white           = 0xf
 };
 
+/**
+ * @brief Structure for holding the foregroud and backgroud color of a character
+ * in VGA
+ */
 struct vga_color_pair
 {
+
+    /**
+     * @brief The foreground color of the character
+     */
     vga_color fg;
+
+    /**
+     * @brief The background color of the character
+     */
     vga_color bg;
 };
 
+/**
+ * @brief Initialize the VGA library
+ *
+ * @details @rst
+ *
+ * This function initializes the VGA library.
+ *
+ * .. important::
+ *
+ *      Remember to call this before calling any other VGA functions, doing
+ *      otherwise will led to undefined behaviour.
+ *
+ * .. note::
+ *
+ *      This function doesn't alter the display, use appropriate functions for
+ *      that.
+ *
+ * @endrst
+ */
 void vga_init();
 
+/**
+ * @brief Clears the screen
+ */
 void vga_clear();
 
+/**
+ * @brief Prints a character on the screen
+ */
 void vga_putc(char ch);
 
+/**
+ * @brief Flushes the display buffer to the screen
+ */
 void vga_flush();
 
+/**
+ * @brief Moves the cursor
+ */
 void vga_curmove(uint8_t y, uint8_t x);
 
+/**
+ * @brief Returns the cursor position
+ */
 vga_curpos vga_getcurpos();
 
+/**
+ * @brief Writes a string with given length to the screen
+ */
 void vga_write(const char* data, size_t count);
 
+/**
+ * @brief Changes the color of characters
+ *
+ * @details @rst
+ *
+ * This function changes the color of the characters.
+ *
+ * .. note::
+ *
+ *      This doesn't affect the character already written.
+ *
+ * @endrst
+ */
 void vga_setcolor(vga_color fg, vga_color bg);
 
+/**
+ * @brief Return the color of characters
+ */
 vga_color_pair vga_getcolor();
 
 #ifdef __cplusplus

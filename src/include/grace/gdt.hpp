@@ -7,6 +7,20 @@ namespace grace
 {
     namespace gdt
     {
+
+        /**
+         * @brief Structure for a GDT entry
+         *
+         * @details @rst
+         *
+         * This structure holds a GDT entry in a format that is understood by
+         * processor natively. The processor can read the GDT entry store in
+         * this structure directly without any encoding. Pointer to a GDT entry
+         * can also be casted to a pointer of this structure to inspect and
+         * modify the entry directly.
+         *
+         * @endrst
+         */
         struct entry
         {
             private:
@@ -390,7 +404,10 @@ namespace grace
                     return accessed__;
                 }
         }
-        __attribute__((packed));
+#ifndef DOXYGEN_DOCUMENTATION_BUILD
+            __attribute__((packed))
+#endif
+        ;
 
         /**
          * @brief Flushes a GDT to CPU
@@ -412,9 +429,9 @@ namespace grace
          * @param entries pointer to first null entry of GDT entries
          * @param count count of GDT entries
          * @param cs code segment
-         * @param ds code segment
-         * @param fs code segment
-         * @param gs code segment
+         * @param ds data segment
+         * @param fs general purpose segment
+         * @param gs general purpose segment
          * @param ss stack segment
          */
         void flush(

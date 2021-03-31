@@ -26,10 +26,35 @@ extern "C"
 {
 #endif
 
+/**
+ * @brief Send a byte to a port
+ *
+ * @param port the port
+ * @param data the byte to send
+ */
 void mboard_outb(uint16_t port, uint8_t data);
 
+/**
+ * @brief Gets a byte from a port
+ * 
+ * @param port the port
+ * @return a byte from the port
+ */
 uint8_t mboard_inb(uint16_t port);
 
+/**
+ * @brief Gets a word from a port
+ *
+ * @details @rst
+ *
+ * This function gets a word from given port. A word is two bytes of the data.
+ * See :ref:`the definition of word <definition-word>`.
+ *
+ * @endrst
+ *
+ * @param port the port
+ * @return a word from the port
+ */
 uint16_t mboard_inw(uint16_t port);
 
 #ifdef __cplusplus

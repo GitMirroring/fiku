@@ -12,7 +12,7 @@ extern "C" void gdt_flush__(
     uint16_t gs,
     uint16_t ss
 );
-extern uint8_t load_segments__;
+extern void* load_segments_ptr;
 
 namespace
 {
@@ -59,7 +59,7 @@ namespace grace::gdt
 
         // Change the segment value of the ljmp instruction, allowing the kernel
         // to set the cs register at runtime
-        *reinterpret_cast<uint16_t*>(&load_segments__ + 5) = cs;
+        *reinterpret_cast<uint16_t*>(static_cast<uint8_t*>(load_segments_ptr) + 5) = cs;
 
         // Load the actual GDT
         gdt_ptr = {

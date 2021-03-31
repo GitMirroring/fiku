@@ -1,0 +1,53 @@
+docpkg_name = $(PACKAGE_NAME)-$(PACKAGE_VERSION)-docs
+docpkg = $(docpkg_name).tar.gz
+
+# reStructedText source
+doc_sources = index.rst \
+              definitions.rst \
+              intro.rst \
+              setup.rst \
+              abi/index.rst \
+              api/grace/index.rst \
+              api/grace/gdt.rst \
+              api/grace/mboard.rst \
+              api/grace/utils.rst \
+              api/grace/vga.rst \
+              api/index.rst \
+              api/stdlib/c/index.rst \
+              api/stdlib/c/stdlib.rst \
+              api/stdlib/c/string.rst \
+              api/stdlib/cpp/index.rst \
+              licenses/gnu-fdl.rst \
+              licenses/gnu-gpl.rst
+
+# source header files
+doc_header_sources = $(top_srcdir)/src/include/stdlib.h \
+                     $(top_srcdir)/src/include/string.h \
+                     $(top_srcdir)/src/include/grace/gdt.hpp \
+                     $(top_srcdir)/src/include/grace/mboard.h \
+                     $(top_srcdir)/src/include/grace/utils.h \
+                     $(top_srcdir)/src/include/grace/vga.h
+
+if build_docs
+doc_DATA = $(docpkg)
+endif
+
+$(docpkg): conf.py doxyfile $(doc_sources) $(doc_header_sources)
+	test -d .doxygen-xml || mkdir .doxygen-xml
+	doxygen doxyfile
+	test -d $(docpkg_name) || mkdir $(docpkg_name)
+	$(SPHINXBUILD) \
+		-b html \
+		-c . \
+		-d .doctrees \
+		$(top_srcdir)/docs $(docpkg_name) \
+		$(SPHINXFLAGS)
+	tar -chf - $(docpkg_name) | gzip -9 -c >$@
+
+CLEANFILES = $(docpkg)
+EXTRA_DIST = $(doc_sources) static/dummy
+
+clean-local: conf.py
+	-rm -rf .doxygen-xml $(docpkg_name) .doctrees
+
+.PHONY: $(docpkg_name)

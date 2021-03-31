@@ -17,4 +17,4 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 ACLOCAL_AMFLAGS              =      ${ACLOCAL_FLAGS} -I m4
-SUBDIRS                      =      src
+SUBDIRS                      =      src docs
