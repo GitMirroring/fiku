@@ -17,10 +17,10 @@ namespace
         // Base address of GDT
         uint32_t base;
     }
-    __attribute__((packed));
-}
+        __attribute__((packed));
 
-pointer gdt_ptr;
+    pointer gdt_ptr;
+}
 
 namespace grace::gdt
 {
