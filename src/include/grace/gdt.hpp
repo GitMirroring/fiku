@@ -430,7 +430,7 @@ namespace grace
         void flush(const entry* table, size_t count);
 
         /**
-         * @brief Sets up a GDT with given entries
+         * @brief Sets up a GDT
          *
          * @details @rst
          *
