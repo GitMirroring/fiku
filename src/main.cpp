@@ -22,14 +22,22 @@
 
 #include <grace/gdt.hpp>
 
+namespace
+{
+    grace::gdt::entry* gdt;
+
+    // Initializes things like GDT and IDT
+    void init()
+    {
+        gdt = grace::gdt::init();
+    }
+}
+
 extern "C" void main()
 {
-    grace::gdt::entry gdt[5];
-    gdt[1] = grace::gdt::entry(0, 0xffffffff, true, true, false, 0x0);
-    gdt[2] = grace::gdt::entry(0, 0xffffffff, false, true, false, 0x0);
-    gdt[3] = grace::gdt::entry(0, 0xffffffff, true, true, false, 0x3);
-    gdt[4] = grace::gdt::entry(0, 0xffffffff, false, true, false, 0x3);
-    grace::gdt::flush(gdt, 5, 0x8, 0x10, 0x10, 0x10, 0x10);
+
+    // Setup first
+    init();
 
     vga_init();
     vga_clear();
