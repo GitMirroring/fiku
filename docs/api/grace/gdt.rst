@@ -12,4 +12,6 @@
 .. doxygenstruct:: grace::gdt::entry
     :members:
 
+.. doxygenfunction:: grace::gdt::init
+
 .. doxygenfunction:: grace::gdt::flush
