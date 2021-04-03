@@ -242,9 +242,10 @@ namespace grace
          * @endrst
          *
          * @param flush whether to flush the IDT
+         * @param pic whether to initialize the PIC
          * @return pointer to the IDT
          */
-        gate* init(bool flush = true);
+        gate* init(bool flush = true, bool pic = true);
 
         /**
          * @brief Structure for passing information to interrupt handler

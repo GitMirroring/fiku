@@ -18,6 +18,7 @@
 */
 
 #include <grace/idt.hpp>
+#include <grace/mboard.h>
 
 namespace
 {
@@ -311,8 +312,22 @@ namespace grace::idt
         idt_flush__(&idt_ptr);
     }
 
-    gate* init(bool flush)
+    gate* init(bool flush, bool pic)
     {
+
+        // Remap the PIC
+        if (pic)
+        {
+            mboard_outb(0x20, 0x11);
+            mboard_outb(0xa0, 0x11);
+            mboard_outb(0x21, 0x20);
+            mboard_outb(0xa1, 0x28);
+            mboard_outb(0x21, 0x1);
+            mboard_outb(0xa1, 0x1);
+            mboard_outb(0x21, 0x0);
+            mboard_outb(0xa1, 0x0);
+        }
+
         static gate idt[256];
 
 #define SET_GATE(n) idt[n] =                                            \
@@ -582,10 +597,14 @@ namespace grace::idt
 
 #undef SET_GATE
 
+        // Flush the IDT
         if (flush)
         {
             grace::idt::flush(idt, 256);
         }
+
+        // Enable interrupts
+        asm("sti");
 
         return idt;
     }
