@@ -9,6 +9,7 @@ doc_sources = index.rst \
               abi/index.rst \
               api/grace/index.rst \
               api/grace/gdt.rst \
+              api/grace/idt.rst \
               api/grace/mboard.rst \
               api/grace/utils.rst \
               api/grace/vga.rst \
@@ -24,6 +25,7 @@ doc_sources = index.rst \
 doc_header_sources = $(top_srcdir)/src/include/stdlib.h \
                      $(top_srcdir)/src/include/string.h \
                      $(top_srcdir)/src/include/grace/gdt.hpp \
+                     $(top_srcdir)/src/include/grace/idt.hpp \
                      $(top_srcdir)/src/include/grace/mboard.h \
                      $(top_srcdir)/src/include/grace/utils.h \
                      $(top_srcdir)/src/include/grace/vga.h

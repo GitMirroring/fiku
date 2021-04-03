@@ -86,6 +86,23 @@ struct vga_color_pair
 };
 
 /**
+ * @brief Structure for holding the cursor shape
+ */
+struct vga_cursor_shape
+{
+
+    /**
+     * @brief Start scanline of the cursor
+     */
+    uint8_t start;
+
+    /**
+     * @brief End scanline of the cursor
+     */
+    uint8_t end;
+};
+
+/**
  * @brief Initialize the VGA library
  *
  * @details @rst
@@ -155,6 +172,19 @@ void vga_setcolor(vga_color fg, vga_color bg);
  * @brief Return the color of characters
  */
 vga_color_pair vga_getcolor();
+
+/**
+ * @brief Sets the cursor size
+ *
+ * @param start start scanline
+ * @param end end scanline
+ */
+void vga_setcur(uint8_t start, uint8_t end);
+
+/**
+ * @brief Returns the cursor size
+ */
+vga_cursor_shape vga_getcur();
 
 #ifdef __cplusplus
 }
