@@ -21,6 +21,7 @@
 #include <grace/idt.hpp>
 #include <grace/vga.h>
 #include <grace/utils.h>
+#include <grace/mboard.h>
 
 namespace
 {
@@ -65,6 +66,43 @@ namespace grace::idt
 extern "C" void isr_common__(volatile registers pushed_registers)
 {
 
+    // Whether it is a hardware interrupt
+    bool is_irq =
+        pushed_registers.interrupt >= 0x20 &&
+        pushed_registers.interrupt < 0x30;
+
+    // Check if the interrupt is spurious
+    if (is_irq)
+    {
+
+        // Check if it is a spurious interrupt by the master PIC
+        if (pushed_registers.interrupt == 0x7 + 0x20)
+        {
+
+            // Get In-Service Register value
+            mboard_outb(0x20, 0xb);
+            if (!(mboard_inb(0x20) >> 7 & 1))
+            {
+                return;
+            }
+        }
+
+        // Check if it is a spurious interrupt by the slave PIC
+        else if (pushed_registers.interrupt == 0x7 + 0x28)
+        {
+
+            // Get In-Service Register value
+            mboard_outb(0xa0, 0xb);
+            if (!(mboard_inb(0xa0) >> 7 & 1))
+            {
+
+                // Send EOI to the master PIC
+                mboard_outb(0x20, 0x20);
+                return;
+            }
+        }
+    }
+
     // Check if a handler is registered for the interrupt
     if (handlers[pushed_registers.interrupt] != nullptr)
     {
@@ -93,6 +131,20 @@ extern "C" void isr_common__(volatile registers pushed_registers)
         pushed_registers.ds = registers.ds;
         pushed_registers.eip = registers.eip;
         pushed_registers.eflags = registers.eflags;
+
+        // Send EOI signals to PICs if required
+        if (is_irq)
+        {
+
+            // If the IRQ is from the slave PIC, send EOI to it
+            if (pushed_registers.interrupt >= 0x28)
+            {
+                mboard_outb(0xa0, 0x20);
+            }
+
+            // In any case, send EOI to the master PIC
+            mboard_outb(0x20, 0x20);
+        }
     }
 
     // Otherwise, show "unhandler interrupt" and halt
