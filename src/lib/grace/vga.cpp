@@ -34,6 +34,9 @@ namespace
     // Cursor position
     vga_curpos cursor_pos;
 
+    // Cursor shape
+    vga_cursor_shape cursor_shape;
+
     // VGA color
     uint16_t color;
 
@@ -56,18 +59,24 @@ namespace
     {
         uint16_t location = cursor_pos.y * 80 + cursor_pos.x;
 
-        #ifdef __i386__
-        mboard_outb(0x3d4, 14);
+        // Move cursor
+        mboard_outb(0x3d4, 0xe);
         mboard_outb(0x3d5, location >> 8);
-        mboard_outb(0x3d4, 15);
+        mboard_outb(0x3d4, 0xf);
         mboard_outb(0x3d5, location);
-        #endif
+
+        // Set cursor shape
+        mboard_outb(0x3d4, 0xa);
+        mboard_outb(0x3d5, (mboard_inb(0x3d5) & 0xc0) | cursor_shape.start);
+        mboard_outb(0x3d4, 0xb);
+        mboard_outb(0x3d5, (mboard_inb(0x3e0) & 0xe0) | cursor_shape.end);
     }
 }
 
 void vga_init()
 {
     cursor_pos = {0, 0};
+    cursor_shape = {0xe, 0xf};
     vga_setcolor(vga_color_light_grey, vga_color_black);
 }
 
@@ -179,4 +188,14 @@ vga_color_pair vga_getcolor()
         static_cast<vga_color>((color >> 8) | 0xf),
         static_cast<vga_color>((color >> 12) | 0xf)
     };
+}
+
+void vga_setcur(uint8_t start, uint8_t end)
+{
+    cursor_shape = {start, end};
+}
+
+vga_cursor_shape vga_getcur()
+{
+    return cursor_shape;
 }
