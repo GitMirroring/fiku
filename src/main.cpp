@@ -19,17 +19,19 @@
 
 #include <grace/vga.h>
 #include <grace/utils.h>
-
 #include <grace/gdt.hpp>
+#include <grace/idt.hpp>
 
 namespace
 {
     grace::gdt::entry* gdt;
+    grace::idt::gate* idt;
 
     // Initializes things like GDT and IDT
     void init()
     {
         gdt = grace::gdt::init();
+        idt = grace::idt::init();
     }
 }
 
@@ -42,7 +44,7 @@ extern "C" void main()
     vga_init();
     vga_clear();
     vga_write("Hello! Grace is currently a dummy kernel with no functionality, "
-              "please\ncontribute to it.", 88);
+              "please\ncontribute to it.\n", 89);
     vga_flush();
 
     grace_freeze_cpu();
