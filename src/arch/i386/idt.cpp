@@ -18,7 +18,7 @@ namespace
 
 extern "C" void idt_flush__(void* idt_ptr);
 
-#define DEF_ISR(n) extern "C" void interrupt_handler_##n()
+#define DEF_ISR(n) extern "C" void isr_##n##__()
 
 DEF_ISR(0x00);
 DEF_ISR(0x01);
@@ -298,7 +298,7 @@ namespace grace::idt
 
 #define SET_GATE(n) idt[n] =                                            \
             gate(                                                       \
-                reinterpret_cast<uint32_t>(interrupt_handler_##n),      \
+                reinterpret_cast<uint32_t>(isr_##n##__),                \
                 0x8,                                                    \
                 0b1110,                                                 \
                 0                                                       \

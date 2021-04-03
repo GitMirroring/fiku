@@ -1,4 +1,4 @@
-interrupt_handler_common_asm__:
+isr_common_asm__:
 
     // Push some register
     pusha
@@ -35,21 +35,21 @@ interrupt_handler_common_asm__:
     iret
 
 #define ISR_WITH_CODE(n) \
-    .global interrupt_handler_##n; \
-    .type interrupt_handler_##n, @function; \
-interrupt_handler_##n:; \
+    .global isr_##n##__; \
+    .type isr_##n##__, @function; \
+isr_##n##__:; \
     cli; \
     push $##n; \
-    jmp interrupt_handler_common_asm__
+    jmp isr_common_asm__
 
 #define ISR_WITHOUT_CODE(n) \
-    .global interrupt_handler_##n; \
-    .type interrupt_handler_##n, @function; \
-interrupt_handler_##n:; \
+    .global isr_##n##__; \
+    .type isr_##n##__, @function; \
+isr_##n##__:; \
     cli; \
     push $0x0; \
     push $##n; \
-    jmp interrupt_handler_common_asm__
+    jmp isr_common_asm__
 
 ISR_WITHOUT_CODE(0x00)
 ISR_WITHOUT_CODE(0x01)
