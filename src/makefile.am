@@ -29,6 +29,10 @@ grace_SOURCES        =      arch/all/multiboot.s \
                             arch/i386/stack.sx \
                             arch/i386/gdt.cpp \
                             arch/i386/gdt_flush.s \
+                            arch/i386/idt.cpp \
+                            arch/i386/idt_flush.s \
+                            arch/i386/idt_routine_common.cpp \
+                            arch/i386/idt_routines.sx \
                             main.cpp \
                             lib/stdlib.cpp \
                             lib/string.cpp \
@@ -39,6 +43,7 @@ grace_SOURCES        =      arch/all/multiboot.s \
 grace_SOURCES       +=      include/stdlib.h \
                             include/string.h \
                             include/grace/gdt.hpp \
+                            include/grace/idt.hpp \
                             include/grace/mboard.h \
                             include/grace/utils.h \
                             include/grace/vga.h

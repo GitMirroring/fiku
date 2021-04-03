@@ -226,5 +226,85 @@ namespace grace
          * @return pointer to the IDT
          */
         gate* init(bool flush = true);
+
+        /**
+         * @brief Structure for passing information to interrupt handler
+         */
+        struct registers_t
+        {
+
+            /**
+             * @brief 'cs' register, holds code segment selector
+             */
+            uint16_t cs;
+
+            /**
+             * @brief 'ds' register, holds data segment selector
+             */
+            uint16_t ds;
+
+            /**
+             * @brief 'fs' register, holds general purpose segment selector
+             */
+            uint16_t fs;
+
+            /**
+             * @brief 'gs' register, holds general purpose segment selector
+             */
+            uint16_t gs;
+
+            /**
+             * @brief 'ss' register, holds stack segment selector
+             */
+            uint16_t ss;
+
+            /**
+             * @brief 'eip' register, aka extended instruction pointer
+             */
+            uint32_t eip;
+
+            /**
+             * @brief 'eflags' register, aka extended flags
+             */
+            uint32_t eflags;
+        };
+
+        /**
+         * @brief Typedef for interrupt handlers
+         */
+        typedef void(*interrupt_handler)(
+            uint8_t interrupt,
+            uint8_t code,
+            registers_t& registers
+        );
+
+        /**
+         * @brief Sets the handler for the given interrupt
+         *
+         * @details @rst
+         *
+         * This function sets the halder of given interrupt. The handler must
+         * take three parameter: interrupt number, error code and reference to a
+         * structure holding registers. Error code is zero when the interrupt
+         * doesn't push an error code.
+         *
+         * .. warning::
+         *
+         *      Modifing the registers may crash the system. Be careful!
+         *
+         * @endrst
+         *
+         * @param interrupt interrupt number
+         * @param handler handler function takeing interrupt number, error code
+         * and registers as parameter
+         */
+        void set_handler(uint8_t interrupt, interrupt_handler handler);
+
+        /**
+         * @brief Returns the handler of the given interupt
+         *
+         * @return the handler of the given interupt
+         */
+        interrupt_handler get_handler(uint8_t interrupt);
     }
 }

@@ -15,7 +15,7 @@ isr_common_asm__:
     mov %ax, %gs
 
     // Call high level C++ handler
-    call interrupt_handler_common__
+    call isr_common__
 
     // Restore previous segment selectors
     pop %eax
@@ -30,8 +30,7 @@ isr_common_asm__:
     // Pop interrupt number and error code by changing stack pointer
     add $8, %esp
 
-    // Start interrupts and return
-    sti
+    // Return
     iret
 
 #define ISR_WITH_CODE(n) \
