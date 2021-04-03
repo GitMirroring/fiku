@@ -414,34 +414,42 @@ namespace grace
          *
          * @details @rst
          *
-         * This function flushes a GDT to CPU. It takes six
-         * :ref:`segment selectors <definition-segment_selector>` to set the
-         * following registers:
+         * This function flushes a GDT to CPU.
          *
-         * *    ``cs``: Code segment
-         * *    ``ds``: Data segment
-         * *    ``fs``: General purpose segment
-         * *    ``gs``: General purpose segment
-         * *    ``ss``: Stack segment
+         * .. note::
+         *
+         *      The entry of after the null entry (entry at index 1) must be the
+         *      kernel code segment and the next one must be the kernel data
+         *      segment, otherwise things may (and probably will) go wrong.
          *
          * @endrst
          *
-         * @param entries pointer to first null entry of GDT entries
+         * @param table pointer to first null entry of GDT
          * @param count count of GDT entries
-         * @param cs code segment
-         * @param ds data segment
-         * @param fs general purpose segment
-         * @param gs general purpose segment
-         * @param ss stack segment
          */
-        void flush(
-            const entry* entries,
-            size_t count,
-            uint16_t cs,
-            uint16_t ds,
-            uint16_t fs,
-            uint16_t gs,
-            uint16_t ss
-        );
+        void flush(const entry* table, size_t count);
+
+        /**
+         * @brief Sets up a GDT
+         *
+         * @details @rst
+         *
+         * This function sets up and loads a GDT with 16 entries. The GDT
+         * contains a null entry, followed by a entry of kernel code segment and
+         * a entry for kernel data segment. All other entries are set to null
+         * entries. If any error occurs, ``nullptr`` is returned.
+         *
+         * .. warning::
+         *
+         *      Calling this function will overwrite any GDT returned previously
+         *      by this function. Be sure to backup the previous GDT before
+         *      calling this function again!
+         *
+         * @endrst
+         *
+         * @param flush whether to flush the GDT
+         * @return pointer to the GDT
+         */
+        entry* init(bool flush = true);
     }
 }
