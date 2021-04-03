@@ -234,37 +234,37 @@ namespace grace
         {
 
             /**
-             * @brief 'cs' register, holds code segment selector
+             * @brief ``cs`` register, holds code segment selector
              */
             uint16_t cs;
 
             /**
-             * @brief 'ds' register, holds data segment selector
+             * @brief ``ds`` register, holds data segment selector
              */
             uint16_t ds;
 
             /**
-             * @brief 'fs' register, holds general purpose segment selector
+             * @brief ``fs`` register, holds general purpose segment selector
              */
             uint16_t fs;
 
             /**
-             * @brief 'gs' register, holds general purpose segment selector
+             * @brief ``gs`` register, holds general purpose segment selector
              */
             uint16_t gs;
 
             /**
-             * @brief 'ss' register, holds stack segment selector
+             * @brief ``ss`` register, holds stack segment selector
              */
             uint16_t ss;
 
             /**
-             * @brief 'eip' register, aka extended instruction pointer
+             * @brief ``eip`` register, aka extended instruction pointer
              */
             uint32_t eip;
 
             /**
-             * @brief 'eflags' register, aka extended flags
+             * @brief ``eflags`` register, aka extended flags
              */
             uint32_t eflags;
         };
