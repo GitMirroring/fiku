@@ -1,4 +1,4 @@
-/*  idt.cpp - IDT related functions of i386 architecture
+/*  idt.cpp - IDT related functions for i386 architecture
 
     This file is a part of Grace.
     Copyright (C) 2021 Akib Azmain Turja
